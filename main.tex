@@ -1,35 +1,41 @@
-\documentclass[11pt,a4paper]{ltjsarticle}
-\usepackage[haranoaji]{luatexja-preset}
+% LaTeXの処理エンジンはLuaLaTeXを使ってください.
 
-\usepackage{here}
-\usepackage{listings}
-\usepackage{color}
-\usepackage{graphicx}
+\documentclass[
+    lualatex,           % LuaLaTeXを使用.
+    report,             % トップレベルが章（\chapter）の文書に.
+    paper=a4,           % 用紙サイズA4.
+    fontsize=12pt,      % 欧文フォントサイズ.
+    jafontscale=0.9247, % 欧文フォントサイズに対する和文フォサイズの比. 和文を小さめに設定.
+    titlepage,          % 独立した表紙を作る.
+]{jlreq}
 
-\lstset{
-    basicstyle={\ttfamily},
-    backgroundcolor={\color[gray]{.95}},
-    frame={tbrl},
-    breaklines=true,
-    columns=[l]{fullflexible},
-    numbers=left,
-    numberstyle={\scriptsize},
-    lineskip=-1ex,
-}
+\input{package.tex}  % 使用するパッケージをまとめたTeXファイル.
+\addbibresource{references.bib}  % 文献データベースファイル（bibファイル）を相対パスで指定.
 
-\title{Title}
-\author{TSUBOI Shotaro}
-\date{\today}
-
-\usepackage{hyperref}
-\hypersetup{unicode,bookmarksnumbered=true,hidelinks,final}
 \begin{document}
-\maketitle
 
-\section{Section}
+% 表紙に出力される情報の設定.
+\title{タイトル}
+\author{氏名}
+%  \date{}  % 省略すると今日の日付になる.
+\maketitle  % 表紙の出力.
 
-\subsection{Subsection}
+\pagenumbering{roman}  % 本文まではページ番号をローマ数字にする.
 
-Some contents.
+% 目次.
+\tableofcontents
 
+\clearpage  % ここまでの文・図・表をすべて出力して改ページ.
+\pagenumbering{arabic}  % 本文からはページ番号は算用数字にする（同時にページ番号を1にリセット）.
+
+\input{chapters/1_introduction.tex}
+\input{chapters/2_background.tex}
+\input{chapters/3_related_work.tex}
+\input{chapters/4_method.tex}
+\input{chapters/5_experiment.tex}
+\input{chapters/6_results.tex}
+\input{chapters/7_discussion.tex}
+\input{chapters/8_conclusion.tex}
+
+\printbibliography[title={参考文献}, heading=bibintoc]
 \end{document}

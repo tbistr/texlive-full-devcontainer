@@ -1,0 +1,102 @@
+% --- ここからフォント設定. 明示的に設定しているが，TeX Live 2020以降のデフォルト設定と同等 ---
+
+\usepackage{luatexja-fontspec}
+\usepackage{mathtools}  % 後述のempheqパッケージが内部的にmathtoolsをロードするが，mathtoolsはunicode-mathよりも前にロードしてくださいという警告が出たので明示的に先に読み込み.
+\usepackage{unicode-math}  % 数式をUnicode対応のOpen Type数学フォントで組むためのパッケージ.
+
+% 和文フォント，原ノ味フォントを使用.
+\usepackage[haranoaji]{luatexja-preset}
+\setmainjfont{HaranoAjiMincho-Regular}[BoldFont = HaranoAjiGothic-Medium]  % 太字はゴシック体を使うのが仕様通り.
+\setsansjfont{HaranoAjiGothic-Medium}[BoldFont = HaranoAjiGothic-Medium]
+
+% 欧文フォント，Latin Modernフォントを使用.
+\usepackage{lmodern}
+\setmainfont{Latin Modern Roman}[ % 本文用. セリフ体.
+    OpticalSize = 0,  % 一文字の縦横比をフォントサイズによって自動調整する機能をオフ.
+]
+\setsansfont{Latin Modern Sans}   % 見出しなど. サンセリフ体.
+\setmonofont{Latin Modern Mono}   % コード用. 等幅フォント.
+\setmathfont{Latin Modern Math}   % 数式用.
+
+% --- ここまでフォント設定 ---
+
+% 数式関係.
+\usepackage{amsmath}  % 数式環境，数式構造を提供. equation環境，align環境，\dfrac，\eqrefなど（amsとはAmerican Mathematical Society（アメリカ数学会）の略）.
+\usepackage{mathtools}  % amsmathの拡張. cases*環境，\coloneqqなど.
+\usepackage{empheq}  % empheq環境を提供.
+\usepackage{physics} % 数式コマンドを簡潔に書くパッケージ.
+\usepackage{siunitx}  % 数値とSI単位系を綺麗に表示する.
+
+% 短く書く用の独自コマンド.
+\newcommand{\leqs}{\leqslant}
+\newcommand{\geqs}{\geqslant}
+
+% \minimizeコマンドなどを定義. *は下付き文字がlimのように真下に来るようにする設定. ~は改行禁止の半角スペース
+\DeclareMathOperator*{\minimize}{minimize}
+\DeclareMathOperator*{\maximize}{maximize}
+\DeclareMathOperator*{\subject}{subject~to}
+\DeclareMathOperator*{\st}{s.t.}
+\DeclareMathOperator*{\argmin}{arg~min}
+\DeclareMathOperator*{\argmax}{arg~max}
+
+\usepackage[section]{placeins} % 各\sectionの末尾に自動でフロート用バリアを設置し，越えないようにする.
+\usepackage{titling}  % cover.texでtitleを出力するコマンド\thetitleなどを使えるようにする.
+\usepackage{tcolorbox} % 枠で囲う用.
+\tcbuselibrary{breakable} % ページまたぎ(breakable)を有効化.
+\usepackage{enumitem} % 番号付き箇条書きのenumerate環境で[label=...]などを使えるようにする拡張パッケージ.
+
+% アルゴリズム関係.
+\usepackage[ruled,vlined]{algorithm2e}
+% \usepackage{algorithm}  % algorithm環境を提供.
+% \usepackage{algpseudocode}  % algorithmic環境を提供（algorithm環境内で使用）. 擬似コード用の構文コマンド群（\Ifなど）を定義.
+% \algrenewcommand\algorithmiccomment[1]{\hfill// #1}  % \Commentを"// コメント"の体裁にする.
+% \newcommand{\LineComment}[1]{\Statex // #1}  % \Commentコマンドは行末用なので，コメント行専用のコマンドを自作.
+
+% グラフ関係.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+% 図関係.
+\usepackage{subcaption}  % subfigure環境を提供.
+
+% 表関係.
+\usepackage{booktabs}  % 表の罫線を美しく引くためのパッケージ.
+\usepackage{tabularx}  % 長い列を自動で折り返す.
+\usepackage{longtable}  % ページをまたぐような長い表を書くためのパッケージ. 定式化の際に使用する文字の一覧などを書く用途に最適.
+\usepackage{array}
+
+% キャプション設定を明示.
+\usepackage[
+    font=small,     % キャプション本文のフォントサイズを小さく.
+    labelfont=bf,   % 図1などのラベル部分を太字に.
+    labelsep=space  % ラベルと本文の区切りは半角スペース.
+]{caption}
+\captionsetup{compatibility=false}  % captionパッケージに互換性重視モードを使わせない.
+
+
+% 参照の際に使う自作コマンド. 手前に「図」などを付けている.
+\newcommand{\figref}[1]{図\ref{#1}}
+\newcommand{\tabref}[1]{表\ref{#1}}
+\newcommand{\formref}[1]{式\eqref{#1}}
+\newcommand{\progref}[1]{プログラムコード\ref{#1}}
+\newcommand{\secref}[1]{\ref{#1}節}
+
+% hyperrefはパッケージの中で最後に読み込むこと（\refなどの内部命令を大量に上書きするため）.
+% 目次・参照・URLをPDFリンク化するパッケージ.
+\usepackage[
+    colorlinks,  % リンクを枠ではなく文字色の変更で表示.
+    allcolors=black, urlcolor=blue, citecolor=blue,  % 基本的に黒色. ただし，URLとciteだけは青色.
+    % 以下はPDFファイルのメタデータの設定.
+    pdftitle={タイトル},  % タイトル.
+    pdfauthor={著者},  % 著者.
+    pdfkeywords={}  % キーワード.
+]{hyperref}
+
+% --- biblatex 設定 ---
+\usepackage[
+    backend=biber,    % .bibを処理するエンジンにbiberを指定.
+    style=numeric,    % 番号制 [1]
+    sorting=none,     % 引用順
+    giveninits=true,  % 名（first name）をイニシャルに
+    maxbibnames=99    % 著者省略しない
+]{biblatex}
